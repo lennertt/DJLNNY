@@ -213,6 +213,129 @@
       text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
     }
 
+    /* ===== Oudejaar speciaal ===== */
+    ul.agenda-list li.nye {
+      position: relative;
+      overflow: hidden;
+      gap: 20px;
+      margin: 24px 0;
+      padding: 26px 22px;
+      animation: nye-glow 2.5s ease-in-out infinite;
+    }
+
+    /* glinstering die over de kaart schuift */
+    ul.agenda-list li.nye::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -40%;
+      width: 30%;
+      background: linear-gradient(100deg, transparent, rgba(255, 215, 0, 0.18), transparent);
+      animation: nye-shine 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .nye-info,
+    .nye-tickets {
+      position: relative;
+      z-index: 1;
+    }
+
+    .nye-info span {
+      display: block;
+    }
+
+    .nye-info .nye-badge {
+      display: inline-block;
+      background: var(--highlight);
+      color: #111;
+      font-size: 0.7em;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .nye-info .gig-title {
+      font-size: 1.15em;
+    }
+
+    .nye-sub {
+      font-size: 0.85em;
+      color: var(--highlight);
+    }
+
+    .nye-tickets {
+      flex-shrink: 0;
+      background: var(--highlight);
+      color: #111;
+      font-size: 0.85em;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 6px;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+      transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .nye-tickets:hover,
+    .nye-tickets:focus-visible {
+      background: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(255, 215, 0, 0.55);
+    }
+
+    /* vuurwerk */
+    .firework {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow:
+        0 -26px, 18px -18px, 26px 0, 18px 18px,
+        0 26px, -18px 18px, -26px 0, -18px -18px,
+        6px -14px, 14px 6px, -6px 14px, -14px -6px;
+      opacity: 0;
+      pointer-events: none;
+      animation: nye-burst 2.6s ease-out infinite;
+    }
+
+    .firework.fw1 { top: 40%; right: 30%; color: var(--highlight); }
+    .firework.fw2 { top: 65%; right: 40%; color: var(--primary); animation-delay: 0.9s; }
+    .firework.fw3 { top: 25%; right: 8%;  color: #fff;            animation-delay: 1.7s; }
+
+    @keyframes nye-burst {
+      0%   { transform: scale(0.1);  opacity: 0; }
+      15%  { opacity: 0.9; }
+      70%  { transform: scale(1);    opacity: 0.45; }
+      100% { transform: scale(1.15); opacity: 0; }
+    }
+
+    @keyframes nye-glow {
+      0%, 100% { box-shadow: 0 0 12px rgba(255, 215, 0, 0.2); }
+      50%      { box-shadow: 0 0 28px rgba(255, 215, 0, 0.45); }
+    }
+
+    @keyframes nye-shine {
+      0%        { left: -40%; }
+      60%, 100% { left: 110%; }
+    }
+
+    /* geen animaties voor wie dat in zijn toestel heeft uitgeschakeld */
+    @media (prefers-reduced-motion: reduce) {
+      ul.agenda-list li.nye,
+      ul.agenda-list li.nye::after,
+      .firework {
+        animation: none;
+      }
+    }
+
     .ref-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -312,6 +435,15 @@
         align-items: flex-start;
         gap: 5px;
       }
+      ul.agenda-list li.nye {
+        gap: 14px;
+      }
+      .nye-tickets {
+        align-self: stretch;
+        text-align: center;
+      }
+      .firework.fw1 { top: 18%; right: 14%; }
+      .firework.fw2 { top: 55%; right: 8%; }
     }
   </style>
 </head>
@@ -369,7 +501,20 @@
       <li>Woensdag 23 december - Anton xl by Ray, Winterfeesten Gent</li>
       <li>Vrijdag 25 december - The Possé, Oostduinkerke</li>
       <li>Woensdag 30 december - Anton xl by Ray, Winterfeesten Gent</li>
-      <li>Donderdag 31 december - Zeppos, Vlasmarkt Gent</li>
+
+      <!-- Oudejaar speciaal -->
+      <li class="main-gig nye">
+        <span class="firework fw1" aria-hidden="true"></span>
+        <span class="firework fw2" aria-hidden="true"></span>
+        <span class="firework fw3" aria-hidden="true"></span>
+        <div class="nye-info">
+          <span class="nye-badge">🎆 Oudejaarsnacht</span>
+          <span class="gig-title">Donderdag 31 december - Zeppos, Vlasmarkt Gent</span>
+          <span class="nye-sub">Knal samen met DJ LNNY het nieuwe jaar in · vanaf 00u30 🥂</span>
+        </div>
+        <a class="nye-tickets" href="https://zeppos.weticket.io/" target="_blank" rel="noopener noreferrer">🎟️ Koop tickets</a>
+      </li>
+
       <li>Vrijdag 1 januari - The Possé, Oostduinkerke</li>
       <li>Zaterdag 2 januari - Anton xl by Ray, Winterfeesten Gent</li>
       <li>Vrijdag 8 januari - The Possé, Oostduinkerke</li>
